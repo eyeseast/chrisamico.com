@@ -15,7 +15,6 @@ dependencies = [
     "python-frontmatter",
     "pygments",
     "feedgen",
-    "toot",
     "werkzeug<3",
 ]
 
