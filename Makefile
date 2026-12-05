@@ -24,9 +24,6 @@ freeze:
 	uv run ./app.py freeze
 	uv run sqlite-utils rows $(BLOG_DB) $(LINKS_TABLE) --csv > $(LINKS_CSV)
 
-post:
-	uv run ./links/mastodon.py
-
 dump:
 	sqlite3 $(BLOG_DB) .dump > $(BLOG_BACKUP)
 
