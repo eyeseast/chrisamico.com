@@ -29,6 +29,12 @@ jobs:
         with:
           enable-cache: true
 
+      # https://github.com/simonw/datasette/blob/main/.github/workflows/test-sqlite-support.yml#L44-L48
+      - uses: simonw/datasette/.github/actions/setup-sqlite-version@main
+        with:
+          version: 3.54.0
+          cflags: "-DSQLITE_ENABLE_DESERIALIZE -DSQLITE_ENABLE_FTS5 -DSQLITE_ENABLE_FTS4 -DSQLITE_ENABLE_FTS3_PARENTHESIS -DSQLITE_ENABLE_RTREE -DSQLITE_ENABLE_JSON1"
+
       - name: Set up Python
         run: uv python install
 
